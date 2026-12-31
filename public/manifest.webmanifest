@@ -1,0 +1,16 @@
+{
+  "name": "Khaoula Khaldi — Portfolio",
+  "short_name": "Khaoula.dev",
+  "description": "Portfolio de Khaoula Khaldi, Développeuse Web Full-Stack JavaScript.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF9F0",
+  "theme_color": "#7C3AED",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
