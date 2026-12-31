@@ -200,7 +200,11 @@ export default function Hero() {
                 <div className="relative aspect-[4/4.6] overflow-hidden rounded-[1.5rem] bg-ink">
                   <img
                     src="/photo-khaoula.jpg"
-                    alt="Portrait de Khaoula Khaldi"
+                    alt="Portrait de Khaoula Khaldi, Développeuse Web Full-Stack JavaScript"
+                    width="640"
+                    height="736"
+                    fetchPriority="high"
+                    decoding="async"
                     className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                   <div

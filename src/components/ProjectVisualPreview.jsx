@@ -12,7 +12,10 @@ export default function ProjectVisualPreview({ project }) {
         <img
           src={project.imageSrc}
           alt={project.imageAlt}
+          width="1280"
+          height="800"
           loading="lazy"
+          decoding="async"
           className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
         />
       </div>

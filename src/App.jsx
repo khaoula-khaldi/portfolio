@@ -1,19 +1,20 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { ScrollProgressBar } from './components/MotionPrimitives'
-import CosmicPlaygroundBg from './components/CosmicPlaygroundBg'
-import CustomCursor from './components/CustomCursor'
 import IntroLoader from './components/IntroLoader'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import BentoGrid from './components/BentoGrid'
-import ProjectsShowcase from './components/ProjectsShowcase'
-import AboutSkills from './components/AboutSkills'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+
+const CosmicPlaygroundBg = lazy(() => import('./components/CosmicPlaygroundBg'))
+const CustomCursor = lazy(() => import('./components/CustomCursor'))
+const BentoGrid = lazy(() => import('./components/BentoGrid'))
+const ProjectsShowcase = lazy(() => import('./components/ProjectsShowcase'))
+const AboutSkills = lazy(() => import('./components/AboutSkills'))
+const Contact = lazy(() => import('./components/Contact'))
+const Footer = lazy(() => import('./components/Footer'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -23,7 +24,7 @@ export default function App() {
     if (prefersReduced) return undefined
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       smoothWheel: true,
     })
 
@@ -60,8 +61,12 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-cream text-ink">
         <IntroLoader />
-        <CosmicPlaygroundBg />
-        <CustomCursor />
+
+        <Suspense fallback={null}>
+          <CosmicPlaygroundBg />
+          <CustomCursor />
+        </Suspense>
+
         <ScrollProgressBar />
 
         <a
@@ -75,13 +80,17 @@ export default function App() {
 
         <main id="contenu">
           <Hero />
-          <BentoGrid />
-          <ProjectsShowcase />
-          <AboutSkills />
-          <Contact />
+          <Suspense fallback={<div className="min-h-[40vh]" aria-hidden="true" />}>
+            <BentoGrid />
+            <ProjectsShowcase />
+            <AboutSkills />
+            <Contact />
+          </Suspense>
         </main>
 
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </div>
     </MotionConfig>
   )

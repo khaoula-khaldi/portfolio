@@ -2,12 +2,14 @@ import { useEffect, useRef } from 'react'
 
 const STAR_COLORS = ['#7C3AED', '#EC4899', '#FF6B35', '#0EA5E9', '#EAB308', '#8B5CF6']
 
-function drawFourPointStar(ctx, x, y, radius, color, alpha) {
+function drawFourPointStar(ctx, x, y, radius, color, alpha, enableGlow) {
   ctx.save()
   ctx.globalAlpha = alpha
   ctx.fillStyle = color
-  ctx.shadowColor = color
-  ctx.shadowBlur = radius * 3.2
+  if (enableGlow) {
+    ctx.shadowColor = color
+    ctx.shadowBlur = radius * 2.6
+  }
   ctx.beginPath()
   const inner = radius * 0.34
   for (let i = 0; i < 8; i++) {
@@ -34,9 +36,12 @@ export default function CosmicPlaygroundBg() {
     if (!ctx) return undefined
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches
     let width = window.innerWidth
     let height = window.innerHeight
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const isMobile = width < 768
+    const enableGlow = !isMobile
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2)
 
     const resize = () => {
       width = window.innerWidth
@@ -50,26 +55,26 @@ export default function CosmicPlaygroundBg() {
 
     resize()
 
-    const starCount = width < 768 ? 38 : 68
+    const starCount = isMobile ? 22 : 56
     const stars = Array.from({ length: starCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.24 - 0.06,
-      radius: i % 5 === 0 ? 4.8 + Math.random() * 3.5 : 1.8 + Math.random() * 2.4,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.22 - 0.05,
+      radius: i % 5 === 0 ? 4.6 + Math.random() * 3.2 : 1.8 + Math.random() * 2.2,
       isSparkle: i % 5 === 0,
       color: STAR_COLORS[i % STAR_COLORS.length],
       phase: Math.random() * Math.PI * 2,
-      speed: 0.015 + Math.random() * 0.025,
-      baseAlpha: 0.35 + Math.random() * 0.45,
+      speed: 0.014 + Math.random() * 0.022,
+      baseAlpha: 0.35 + Math.random() * 0.42,
     }))
 
     const shootingStars = []
-    let nextShootAt = performance.now() + 1800
-
+    let nextShootAt = performance.now() + 2000
     const pointer = { x: -9999, y: -9999, active: false }
 
     const handleMouseMove = (e) => {
+      if (isCoarsePointer) return
       pointer.x = e.clientX
       pointer.y = e.clientY
       pointer.active = true
@@ -80,13 +85,14 @@ export default function CosmicPlaygroundBg() {
     }
 
     window.addEventListener('resize', resize)
-    window.addEventListener('mousemove', handleMouseMove, { passive: true })
-    window.addEventListener('mouseleave', handleMouseLeave)
+    if (!isCoarsePointer) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true })
+      window.addEventListener('mouseleave', handleMouseLeave)
+    }
 
     const renderFrame = (now) => {
       ctx.clearRect(0, 0, width, height)
 
-      // Update and draw floating stars
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i]
         if (!prefersReduced) {
@@ -94,13 +100,12 @@ export default function CosmicPlaygroundBg() {
           s.y += s.vy
           s.phase += s.speed
 
-          // Gentle mouse repulsion & swirl
           if (pointer.active) {
             const dx = s.x - pointer.x
             const dy = s.y - pointer.y
             const dist = Math.hypot(dx, dy)
-            if (dist < 140 && dist > 1) {
-              const force = (1 - dist / 140) * 0.85
+            if (dist < 135 && dist > 1) {
+              const force = (1 - dist / 135) * 0.8
               s.x += (dx / dist) * force
               s.y += (dy / dist) * force
             }
@@ -116,26 +121,27 @@ export default function CosmicPlaygroundBg() {
         const alpha = s.baseAlpha * twinkle
 
         if (s.isSparkle) {
-          drawFourPointStar(ctx, s.x, s.y, s.radius, s.color, alpha)
+          drawFourPointStar(ctx, s.x, s.y, s.radius, s.color, alpha, enableGlow)
         } else {
           ctx.save()
           ctx.globalAlpha = alpha
           ctx.fillStyle = s.color
-          ctx.shadowColor = s.color
-          ctx.shadowBlur = s.radius * 3
+          if (enableGlow) {
+            ctx.shadowColor = s.color
+            ctx.shadowBlur = s.radius * 2.5
+          }
           ctx.beginPath()
           ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2)
           ctx.fill()
           ctx.restore()
         }
 
-        // Subtle constellation line to cursor when nearby
-        if (!prefersReduced && pointer.active) {
+        if (!prefersReduced && pointer.active && !isMobile) {
           const distToCursor = Math.hypot(s.x - pointer.x, s.y - pointer.y)
-          if (distToCursor < 135) {
+          if (distToCursor < 130) {
             ctx.save()
             ctx.strokeStyle = s.color
-            ctx.globalAlpha = (1 - distToCursor / 135) * 0.24
+            ctx.globalAlpha = (1 - distToCursor / 130) * 0.22
             ctx.lineWidth = 1
             ctx.beginPath()
             ctx.moveTo(s.x, s.y)
@@ -146,7 +152,6 @@ export default function CosmicPlaygroundBg() {
         }
       }
 
-      // Shooting stars
       if (!prefersReduced) {
         if (now >= nextShootAt) {
           shootingStars.push({
@@ -155,10 +160,10 @@ export default function CosmicPlaygroundBg() {
             vx: 9 + Math.random() * 5,
             vy: 4 + Math.random() * 3,
             life: 0,
-            maxLife: 42,
+            maxLife: 40,
             color: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)],
           })
-          nextShootAt = now + 2800 + Math.random() * 3200
+          nextShootAt = now + (isMobile ? 4200 : 2800) + Math.random() * 3000
         }
 
         for (let i = shootingStars.length - 1; i >= 0; i--) {
@@ -189,7 +194,7 @@ export default function CosmicPlaygroundBg() {
           ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8)
           ctx.stroke()
 
-          drawFourPointStar(ctx, st.x, st.y, 4.5, st.color, alpha)
+          drawFourPointStar(ctx, st.x, st.y, 4.2, st.color, alpha, enableGlow)
           ctx.restore()
 
           if (st.life >= st.maxLife) {
@@ -203,8 +208,6 @@ export default function CosmicPlaygroundBg() {
       renderFrame(performance.now())
       return () => {
         window.removeEventListener('resize', resize)
-        window.removeEventListener('mousemove', handleMouseMove)
-        window.removeEventListener('mouseleave', handleMouseLeave)
       }
     }
 
@@ -218,20 +221,19 @@ export default function CosmicPlaygroundBg() {
     return () => {
       cancelAnimationFrame(rafId)
       window.removeEventListener('resize', resize)
-      window.removeEventListener('mousemove', handleMouseMove)
-      window.removeEventListener('mouseleave', handleMouseLeave)
+      if (!isCoarsePointer) {
+        window.removeEventListener('mousemove', handleMouseMove)
+        window.removeEventListener('mouseleave', handleMouseLeave)
+      }
     }
   }, [])
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      {/* Soft pastel cosmic washes */}
       <div className="absolute -left-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-purple-soft/75 blur-3xl" />
       <div className="absolute right-[-6rem] top-[14%] h-[26rem] w-[26rem] rounded-full bg-pink-soft/75 blur-3xl" />
       <div className="absolute bottom-[-8rem] left-[22%] h-[24rem] w-[24rem] rounded-full bg-sky-soft/70 blur-3xl" />
       <div className="absolute bottom-[18%] right-[10%] h-[20rem] w-[20rem] rounded-full bg-butter-soft/65 blur-3xl" />
-
-      {/* Interactive animated starfield + shooting stars */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
   )
