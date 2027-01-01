@@ -127,7 +127,9 @@ export const PROJECTS = [
       'Organisation claire par familles de patterns (Création, Structure, Comportement)',
       'Exemples de code concrets orientés cas réels',
     ],
-    previewType: 'codeblueprint',
+    previewType: 'image',
+    imageSrc: '/projects/codeblueprint-hero.jpg',
+    imageAlt: 'Visuel géométrique 3D du projet CodeBlueprint — Design Patterns avec Next.js',
     githubUrl: 'https://github.com/khaoula-khaldi/CodeBlueprint-',
   },
   {

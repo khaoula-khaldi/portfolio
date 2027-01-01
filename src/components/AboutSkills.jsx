@@ -24,7 +24,19 @@ export default function AboutSkills() {
     >
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Left Editorial Column */}
-        <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+        <div className="space-y-6 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+          <Reveal className="overflow-hidden rounded-3xl border-2 border-ink/10 bg-paper p-3 shadow-sm">
+            <img
+              src="/studio-3d.jpg"
+              alt="Illustration 3D colorée d'un espace de travail créatif de développeuse web"
+              width="1024"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/10] w-full rounded-2xl object-cover"
+            />
+          </Reveal>
+
           <Reveal className="rounded-3xl border-2 border-ink/10 bg-paper p-7 shadow-sm sm:p-9">
             <span className="inline-block rounded-full bg-orange-soft px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-orange">
               ✦ 03 — {ABOUT_CONTENT.eyebrow}

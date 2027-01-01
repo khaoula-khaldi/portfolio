@@ -5,9 +5,9 @@ export default function ProjectVisualPreview({ project }) {
         <div className="flex items-center justify-between border-b border-ink/10 bg-mint-soft/60 px-4 py-2 font-mono text-[11px] font-semibold text-ink">
           <span className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-mint" aria-hidden="true" />
-            <span>GeoAssist — Interface</span>
+            <span>{project.name} — Aperçu</span>
           </span>
-          <span>React · Leaflet · MongoDB</span>
+          <span>{project.technologies.slice(0, 3).join(' · ')}</span>
         </div>
         <img
           src={project.imageSrc}

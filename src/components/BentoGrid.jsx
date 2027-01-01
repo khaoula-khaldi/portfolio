@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -20,6 +20,8 @@ import {
   TOOLKIT_GROUPS,
 } from '../data/portfolioData'
 import { EASE_PLAYFUL, MagneticButton, TiltCard } from './MotionPrimitives'
+
+const Interactive3DOrb = lazy(() => import('./Interactive3DOrb'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -85,27 +87,34 @@ export default function BentoGrid() {
 
       {/* Colorful Interactive Asymmetric Bento Grid */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-6 lg:grid-cols-12">
-        {/* 1. MAIN INTRO CARD — Lavender */}
+        {/* 1. MAIN INTRO + INTERACTIVE 3D OBJECT CARD — Lavender */}
         <div className="bento-card md:col-span-6 lg:col-span-5">
           <TiltCard maxTilt={4} className="group">
             <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 border-purple/25 bg-purple-soft p-7 shadow-sm transition-shadow duration-300 hover:shadow-xl">
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-paper px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-purple">
-                  ✦ Intro
+                  ✦ 3D Playground
                 </span>
-                <span className="animate-float-gentle text-xl text-purple" aria-hidden="true">
-                  ★
+                <span className="font-mono text-[11px] font-semibold text-purple/80">
+                  Glisser pour pivoter ↻
                 </span>
               </div>
 
-              <div className="my-6">
-                <h3 className="font-display text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
-                  Développeuse Full-Stack passionnée par les apps utiles.
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-base">
-                  De la modélisation des bases de données jusqu'aux animations React, j'aime
-                  donner vie à des idées claires et fiables.
-                </p>
+              <div className="my-4 grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
+                <div className="sm:col-span-7">
+                  <h3 className="font-display text-2xl font-extrabold leading-tight text-ink">
+                    Développeuse Full-Stack passionnée par les apps utiles.
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink/80">
+                    De la modélisation des bases de données jusqu'aux animations 3D et React.
+                  </p>
+                </div>
+
+                <div className="flex justify-center sm:col-span-5">
+                  <Suspense fallback={<div className="h-44 w-44" aria-hidden="true" />}>
+                    <Interactive3DOrb className="h-44 w-44 sm:h-40 sm:w-40" />
+                  </Suspense>
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-purple/20 pt-4 font-mono text-xs font-semibold text-ink">

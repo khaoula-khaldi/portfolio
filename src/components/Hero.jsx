@@ -190,14 +190,20 @@ export default function Hero() {
               aria-hidden="true"
             />
 
-            <TiltCard maxTilt={5} className="group">
-              <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink/15 bg-gradient-to-br from-purple-soft via-paper to-pink-soft p-4 shadow-xl">
+            <TiltCard maxTilt={7} className="group">
+              <div
+                style={{ transformStyle: 'preserve-3d' }}
+                className="relative overflow-hidden rounded-[2rem] border-2 border-ink/15 bg-gradient-to-br from-purple-soft via-paper to-pink-soft p-4 shadow-xl"
+              >
                 <div className="mb-3 flex items-center justify-between px-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
                   <span>✦ Khaoula.dev</span>
                   <span className="text-pink">Safi · MA</span>
                 </div>
 
-                <div className="relative aspect-[4/4.6] overflow-hidden rounded-[1.5rem] bg-ink">
+                <div
+                  style={{ transform: 'translateZ(18px)' }}
+                  className="relative aspect-[4/4.6] overflow-hidden rounded-[1.5rem] bg-ink shadow-lg"
+                >
                   <img
                     src="/photo-khaoula.jpg"
                     alt="Portrait de Khaoula Khaldi, Développeuse Web Full-Stack JavaScript"
@@ -211,7 +217,10 @@ export default function Hero() {
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/70 to-transparent"
                     aria-hidden="true"
                   />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl bg-paper/95 px-3.5 py-2 text-xs font-semibold text-ink shadow-sm">
+                  <div
+                    style={{ transform: 'translateZ(26px)' }}
+                    className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl bg-paper/95 px-3.5 py-2 text-xs font-semibold text-ink shadow-sm"
+                  >
                     <span>Full-Stack JS &amp; Laravel</span>
                     <span className="text-purple">✦</span>
                   </div>
