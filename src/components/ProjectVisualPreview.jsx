@@ -151,6 +151,36 @@ export default function ProjectVisualPreview({ project }) {
     )
   }
 
+  if (project.previewType === 'evolveai') {
+    return (
+      <div className="flex aspect-[16/10] flex-col justify-between rounded-2xl border-2 border-purple/25 bg-gradient-to-br from-butter-soft via-paper to-purple-soft p-5">
+        <div className="flex items-center justify-between font-mono text-[11px] font-bold text-purple">
+          <span>✦ LARAVEL + OPENAI API</span>
+          <span>Backend · Monétisation</span>
+        </div>
+
+        <div className="my-auto flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          {['Analyse du profil', 'Prompt & OpenAI API', 'Stratégie générée'].map(
+            (step, idx) => (
+              <div
+                key={step}
+                className="flex-1 rounded-xl border border-ink/10 bg-paper p-3 shadow-sm"
+              >
+                <span className="font-mono text-[10px] font-bold text-purple">0{idx + 1}</span>
+                <p className="mt-1 text-xs font-bold text-ink">{step}</p>
+              </div>
+            )
+          )}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-purple/20 pt-3 font-mono text-[11px] font-semibold text-muted">
+          <span>PHP · Laravel</span>
+          <span>OpenAI Integration</span>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="flex aspect-[16/10] flex-col justify-between rounded-2xl border-2 border-mint/30 bg-gradient-to-br from-mint-soft via-paper to-sky-soft p-5">
       <div className="flex items-center justify-between font-mono text-[11px] font-bold text-mint">
