@@ -3,6 +3,8 @@ import { MotionConfig } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
+import { PreferencesProvider, usePreferences } from './context/PreferencesContext'
+import { getPortfolioContent } from './data/portfolioData'
 import { ScrollProgressBar } from './components/MotionPrimitives'
 import IntroLoader from './components/IntroLoader'
 import Navbar from './components/Navbar'
@@ -19,7 +21,10 @@ const Footer = lazy(() => import('./components/Footer'))
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function App() {
+function PortfolioShell() {
+  const { lang } = usePreferences()
+  const { ui } = getPortfolioContent(lang)
+
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) return undefined
@@ -74,7 +79,7 @@ export default function App() {
           href="#contenu"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-purple focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
         >
-          Aller au contenu principal
+          {ui.skipToContent}
         </a>
 
         <Navbar />
@@ -95,5 +100,13 @@ export default function App() {
         </Suspense>
       </div>
     </MotionConfig>
+  )
+}
+
+export default function App() {
+  return (
+    <PreferencesProvider>
+      <PortfolioShell />
+    </PreferencesProvider>
   )
 }

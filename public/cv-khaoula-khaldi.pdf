@@ -2,54 +2,55 @@
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
 2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
 3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
-4 0 obj << /Length 4817 >> stream
+4 0 obj << /Length 4932 >> stream
 BT /F2 20 Tf 0.12 0.09 0.18 rg 44 800 Td (KHAOULA KHALDI) Tj ET
 BT /F2 11.5 Tf 0.79 0.36 0.51 rg 44 782 Td (Developpeuse Web Full-Stack \(React.js / Node.js / Laravel\)) Tj ET
-BT /F1 9.5 Tf 0.37 0.32 0.44 rg 44 767 Td (+212 770745386  |  khaoula2417@gmail.com  |  Safi, Maroc) Tj ET
+BT /F1 9.5 Tf 0.37 0.32 0.44 rg 44 767 Td (+212 770745386  |  khaoula2417@gmail.com  |  Sidi Rahal Chatai, Maroc) Tj ET
 BT /F1 9.5 Tf 0.37 0.32 0.44 rg 44 754 Td (GitHub: github.com/khaoula-khaldi  |  LinkedIn: linkedin.com/in/khaoula-khaldi) Tj ET
 BT /F2 10.5 Tf 0.48 0.29 0.53 rg 44 734 Td (PROFIL) Tj ET
 0.78 0.36 0.51 RG 0.8 w 44 730 m 551 730 l S
 BT /F1 9.5 Tf 0.20 0.18 0.25 rg 44 714 Td (Developpeuse Web Full-Stack maitrisant React.js, Node.js et Laravel. Experience en) Tj ET
-BT /F1 9.5 Tf 0.20 0.18 0.25 rg 44 701 Td (developpement d'applications web et integration d'API REST. Plus de 20 projets realises. A la) Tj ET
-BT /F1 9.5 Tf 0.20 0.18 0.25 rg 44 688 Td (recherche d'un poste Junior Full-Stack ou d'un stage pre-embauche.) Tj ET
-BT /F2 10.5 Tf 0.48 0.29 0.53 rg 44 661 Td (COMPETENCES TECHNIQUES) Tj ET
-0.78 0.36 0.51 RG 0.8 w 44 657 m 551 657 l S
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 641 Td (Front-end : HTML5, CSS3, JavaScript, TypeScript, React.js, Vue.js, Next.js, Tailwind CSS,) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 628.5 Td (Bootstrap, EJS, WordPress) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 616 Td (Back-end : Node.js, Express.js, NestJS, PHP, Laravel, C, MVC, Clean Code) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 603.5 Td (Express.js & NestJS : middlewares, validation, services, DTO, pipes, guards, interceptors, roles) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 591 Td (Next.js & TypeScript : routes dynamiques, API routes, SSR / CSR, interfaces, generiques) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 578.5 Td (API & IA : RESTful APIs, Axios, Postman, Swagger / OpenAPI, JWT Authentication, OpenAI API) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 566 Td (Bases de donnees : MySQL, PostgreSQL, MongoDB, SQL) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 553.5 Td (DevOps & Outils : Docker, Docker Compose, GitHub Actions, CI/CD Pipelines, Vercel, Git, GitHub,) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 541 Td (Figma, Scrum/Agile) Tj ET
-BT /F2 10.5 Tf 0.48 0.29 0.53 rg 44 514.5 Td (EXPERIENCE PROFESSIONNELLE) Tj ET
-0.78 0.36 0.51 RG 0.8 w 44 510.5 m 551 510.5 l S
-BT /F2 10 Tf 0.12 0.09 0.18 rg 44 494.5 Td (Oriental Group - Casablanca, Maroc \(Stagiaire Developpeuse Full-Stack\)) Tj ET
-BT /F1 9 Tf 0.37 0.32 0.44 rg 455 494.5 Td (mai - juillet 2026) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 52 481.5 Td (- Developpe et personnalise des pages web avec WordPress, HTML, CSS et JavaScript.) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 52 469 Td (- Implemente des fonctionnalites backend avec PHP et gere les donnees avec SQL \(Agile /) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 52 456.5 Td (Scrum\).) Tj ET
-BT /F2 10 Tf 0.12 0.09 0.18 rg 44 441 Td (Quarantes - Lome, Togo \(Stagiaire Developpeuse Web Front-end\)) Tj ET
-BT /F1 9 Tf 0.37 0.32 0.44 rg 455 441 Td (juin - aout 2026) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 52 428 Td (- Developpe des interfaces React pour les tableaux de bord arbitre et joueur.) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 52 415.5 Td (- Cree des composants reusables avec React.js et TypeScript ; integre des API REST avec Axios.) Tj ET
-BT /F2 10.5 Tf 0.48 0.29 0.53 rg 44 389 Td (PROJETS REALISES) Tj ET
-0.78 0.36 0.51 RG 0.8 w 44 385 m 551 385 l S
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 369 Td (GeoAssist \(MERN Stack\) : Interventions techniques de proximite avec geolocalisation GeoJSON et) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 356.5 Td (JWT.) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 344 Td (QuizCore \(NestJS / MongoDB\) : API REST modulaire pour evaluations pedagogiques, QCM/Explain et) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 331.5 Td (Swagger.) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 319 Td (CodeBlueprint \(Next.js / TypeScript\) : Plateforme educative dediee aux Design Patterns logiciels.) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 306.5 Td (FactoryFlow \(MERN Stack\) : Gestion de production industrielle, stocks et ordres de fabrication) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 294 Td (multi-produits.) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 281.5 Td (EvolveAI \(PHP / Laravel\) : Integration OpenAI API pour analyse de profils et strategies) Tj ET
-BT /F1 9 Tf 0.20 0.18 0.25 rg 44 269 Td (personnalisees.) Tj ET
-BT /F2 10.5 Tf 0.48 0.29 0.53 rg 44 242.5 Td (FORMATION & LANGUES) Tj ET
-0.78 0.36 0.51 RG 0.8 w 44 238.5 m 551 238.5 l S
-BT /F2 9.5 Tf 0.12 0.09 0.18 rg 44 222.5 Td (YouCode \(UM6P\) - Safi : Formation en Developpement Web \(2025 - en cours\)) Tj ET
-BT /F1 9 Tf 0.12 0.09 0.18 rg 44 209.5 Td (Lycee Qualifiant Mohamed Belhcen El Ouazzani - Safi : Baccalaureat Sciences Physiques \(2024 - 2025\)) Tj ET
-BT /F1 9 Tf 0.48 0.29 0.53 rg 44 196.5 Td (Langues : Arabe \(langue maternelle\)  |  Francais \(A2\)  |  Anglais \(technique\)) Tj ET
+BT /F1 9.5 Tf 0.20 0.18 0.25 rg 44 701 Td (developpement d'applications web et integration d'API REST. Plus de 20 projets realises. Basee) Tj ET
+BT /F1 9.5 Tf 0.20 0.18 0.25 rg 44 688 Td (a Sidi Rahal Chatai \(etudes a Safi\) et disponible dans toutes les villes et tous les pays) Tj ET
+BT /F1 9.5 Tf 0.20 0.18 0.25 rg 44 675 Td (\(presentiel ou remote\).) Tj ET
+BT /F2 10.5 Tf 0.48 0.29 0.53 rg 44 648 Td (COMPETENCES TECHNIQUES) Tj ET
+0.78 0.36 0.51 RG 0.8 w 44 644 m 551 644 l S
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 628 Td (Front-end : HTML5, CSS3, JavaScript, TypeScript, React.js, Vue.js, Next.js, Tailwind CSS,) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 615.5 Td (Bootstrap, EJS, WordPress) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 603 Td (Back-end : Node.js, Express.js, NestJS, PHP, Laravel, C, MVC, Clean Code) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 590.5 Td (Express.js & NestJS : middlewares, validation, services, DTO, pipes, guards, interceptors, roles) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 578 Td (Next.js & TypeScript : routes dynamiques, API routes, SSR / CSR, interfaces, generiques) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 565.5 Td (API & IA : RESTful APIs, Axios, Postman, Swagger / OpenAPI, JWT Authentication, OpenAI API) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 553 Td (Bases de donnees : MySQL, PostgreSQL, MongoDB, SQL) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 540.5 Td (DevOps & Outils : Docker, Docker Compose, GitHub Actions, CI/CD Pipelines, Vercel, Git, GitHub,) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 528 Td (Figma, Scrum/Agile) Tj ET
+BT /F2 10.5 Tf 0.48 0.29 0.53 rg 44 501.5 Td (EXPERIENCE PROFESSIONNELLE) Tj ET
+0.78 0.36 0.51 RG 0.8 w 44 497.5 m 551 497.5 l S
+BT /F2 10 Tf 0.12 0.09 0.18 rg 44 481.5 Td (Oriental Group - Casablanca, Maroc \(Stagiaire Developpeuse Full-Stack\)) Tj ET
+BT /F1 9 Tf 0.37 0.32 0.44 rg 455 481.5 Td (mai - juillet 2026) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 52 468.5 Td (- Developpe et personnalise des pages web avec WordPress, HTML, CSS et JavaScript.) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 52 456 Td (- Implemente des fonctionnalites backend avec PHP et gere les donnees avec SQL \(Agile /) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 52 443.5 Td (Scrum\).) Tj ET
+BT /F2 10 Tf 0.12 0.09 0.18 rg 44 428 Td (Quarantes - Lome, Togo \(Stagiaire Developpeuse Web Front-end\)) Tj ET
+BT /F1 9 Tf 0.37 0.32 0.44 rg 455 428 Td (juin - aout 2026) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 52 415 Td (- Developpe des interfaces React pour les tableaux de bord arbitre et joueur.) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 52 402.5 Td (- Cree des composants reusables avec React.js et TypeScript ; integre des API REST avec Axios.) Tj ET
+BT /F2 10.5 Tf 0.48 0.29 0.53 rg 44 376 Td (PROJETS REALISES) Tj ET
+0.78 0.36 0.51 RG 0.8 w 44 372 m 551 372 l S
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 356 Td (GeoAssist \(MERN Stack\) : Interventions techniques de proximite avec geolocalisation GeoJSON et) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 343.5 Td (JWT.) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 331 Td (QuizCore \(NestJS / MongoDB\) : API REST modulaire pour evaluations pedagogiques, QCM/Explain et) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 318.5 Td (Swagger.) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 306 Td (CodeBlueprint \(Next.js / TypeScript\) : Plateforme educative dediee aux Design Patterns logiciels.) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 293.5 Td (FactoryFlow \(MERN Stack\) : Gestion de production industrielle, stocks et ordres de fabrication) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 281 Td (multi-produits.) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 268.5 Td (EvolveAI \(PHP / Laravel\) : Integration OpenAI API pour analyse de profils et strategies) Tj ET
+BT /F1 9 Tf 0.20 0.18 0.25 rg 44 256 Td (personnalisees.) Tj ET
+BT /F2 10.5 Tf 0.48 0.29 0.53 rg 44 229.5 Td (FORMATION & LANGUES) Tj ET
+0.78 0.36 0.51 RG 0.8 w 44 225.5 m 551 225.5 l S
+BT /F2 9.5 Tf 0.12 0.09 0.18 rg 44 209.5 Td (YouCode \(UM6P\) - Safi : Formation en Developpement Web \(2025 - en cours\)) Tj ET
+BT /F1 9 Tf 0.12 0.09 0.18 rg 44 196.5 Td (Lycee Qualifiant Mohamed Belhcen El Ouazzani - Safi : Baccalaureat Sciences Physiques \(2024 - 2025\)) Tj ET
+BT /F1 9 Tf 0.48 0.29 0.53 rg 44 183.5 Td (Langues : Arabe \(langue maternelle\)  |  Francais \(A2\)  |  Anglais \(technique\)) Tj ET
 endstream endobj
 5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj
 6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj
@@ -60,9 +61,9 @@ xref
 0000000058 00000 n 
 0000000115 00000 n 
 0000000251 00000 n 
-0000005120 00000 n 
-0000005217 00000 n 
+0000005235 00000 n 
+0000005332 00000 n 
 trailer << /Size 7 /Root 1 0 R >>
 startxref
-5319
+5434
 %%EOF

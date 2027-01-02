@@ -1,34 +1,43 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Maximize2, X } from 'lucide-react'
-import { PROJECTS } from '../data/portfolioData'
+import { usePreferences } from '../context/PreferencesContext'
+import { getPortfolioContent } from '../data/portfolioData'
 import { EASE_PLAYFUL, MagneticButton, Reveal, TiltCard } from './MotionPrimitives'
 import ProjectVisualPreview from './ProjectVisualPreview'
-
-const CATEGORIES = ['Tous', 'Full-Stack', 'Backend / API', 'Frontend']
 
 const CARD_THEMES = [
   'border-purple/25 bg-paper hover:border-purple',
   'border-pink/25 bg-paper hover:border-pink',
   'border-sky/30 bg-paper hover:border-sky',
   'border-orange/25 bg-paper hover:border-orange',
-  'border-butter bg-paper hover:border-orange',
+  'border-ink/15 bg-paper hover:border-purple',
   'border-mint/30 bg-paper hover:border-mint',
 ]
 
 export default function ProjectsShowcase() {
-  const [activeCategory, setActiveCategory] = useState('Tous')
-  const [selectedProject, setSelectedProject] = useState(null)
+  const { lang } = usePreferences()
+  const { projects, ui } = getPortfolioContent(lang)
+
+  const [activeCategoryIdx, setActiveCategoryIdx] = useState(0)
+  const [selectedProjectId, setSelectedProjectId] = useState(null)
+
+  const activeCategory = ui.categories[activeCategoryIdx] || ui.categories[0]
 
   const visibleProjects = useMemo(() => {
-    if (activeCategory === 'Tous') return PROJECTS
-    return PROJECTS.filter((project) => project.category === activeCategory)
-  }, [activeCategory])
+    if (activeCategoryIdx === 0) return projects
+    return projects.filter((project) => project.category === activeCategory)
+  }, [activeCategoryIdx, activeCategory, projects])
+
+  const selectedProject = useMemo(
+    () => projects.find((p) => p.id === selectedProjectId) || null,
+    [projects, selectedProjectId]
+  )
 
   useEffect(() => {
     if (!selectedProject) return undefined
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedProject(null)
+      if (e.key === 'Escape') setSelectedProjectId(null)
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
@@ -42,27 +51,27 @@ export default function ProjectsShowcase() {
       <Reveal className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div>
           <span className="inline-block rounded-full bg-purple-soft px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-purple">
-            ✦ 02 — Réalisations
+            {ui.projectsEyebrow}
           </span>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
-            Des idées aux applications.
+            {ui.projectsTitle}
           </h2>
         </div>
 
         <div
           className="flex flex-wrap gap-2 rounded-full border border-ink/10 bg-paper p-1.5 shadow-sm"
           role="group"
-          aria-label="Filtrer les projets par catégorie"
+          aria-label="Filter projects"
         >
-          {CATEGORIES.map((category) => {
-            const active = activeCategory === category
+          {ui.categories.map((category, idx) => {
+            const active = idx === activeCategoryIdx
             return (
               <button
                 key={category}
                 type="button"
-                onClick={() => setActiveCategory(category)}
+                onClick={() => setActiveCategoryIdx(idx)}
                 aria-pressed={active}
-                className={`relative rounded-full px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors ${
+                className={`relative rounded-full px-4 py-2 font-mono text-xs font-semibold tracking-wide transition-colors ${
                   active ? 'text-white' : 'text-muted hover:text-ink'
                 }`}
               >
@@ -84,7 +93,7 @@ export default function ProjectsShowcase() {
       <motion.div layout className="grid grid-cols-1 gap-7 lg:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {visibleProjects.map((project, idx) => {
-            const isHeroSpan = idx === 0 && activeCategory === 'Tous'
+            const isHeroSpan = idx === 0 && activeCategoryIdx === 0
             const themeClass = CARD_THEMES[idx % CARD_THEMES.length]
 
             return (
@@ -99,7 +108,7 @@ export default function ProjectsShowcase() {
                 className={isHeroSpan ? 'lg:col-span-2' : ''}
               >
                 <TiltCard
-                  maxTilt={3.5}
+                  maxTilt={4.5}
                   className={`group rounded-3xl border-2 p-6 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:p-8 ${themeClass}`}
                 >
                   <div
@@ -132,10 +141,9 @@ export default function ProjectsShowcase() {
                         {project.description}
                       </p>
 
-                      {/* Hover-enhanced contribution highlight */}
                       <div className="mt-4 rounded-2xl border border-ink/10 bg-cream p-3.5 transition-colors group-hover:border-purple/30 group-hover:bg-purple-soft/35">
                         <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-purple">
-                          ✦ Ma contribution
+                          {ui.contributionLabel}
                         </span>
                         <p className="mt-1 text-xs leading-relaxed text-ink/85 sm:text-sm">
                           {project.contribution}
@@ -155,11 +163,11 @@ export default function ProjectsShowcase() {
 
                       <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-ink/10 pt-5">
                         <MagneticButton
-                          onClick={() => setSelectedProject(project)}
-                          className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-cream transition-colors hover:bg-purple"
+                          onClick={() => setSelectedProjectId(project.id)}
+                          className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-cream transition-colors hover:bg-purple dark:bg-purple dark:text-white dark:hover:bg-pink"
                         >
                           <Maximize2 size={13} aria-hidden="true" />
-                          <span>Détails</span>
+                          <span>{ui.detailsBtn}</span>
                         </MagneticButton>
 
                         {project.githubUrl && (
@@ -202,8 +210,8 @@ export default function ProjectsShowcase() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm sm:p-6"
+            onClick={() => setSelectedProjectId(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/70 p-4 backdrop-blur-sm sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -235,8 +243,8 @@ export default function ProjectsShowcase() {
 
                 <button
                   type="button"
-                  onClick={() => setSelectedProject(null)}
-                  aria-label="Fermer les détails du projet"
+                  onClick={() => setSelectedProjectId(null)}
+                  aria-label={ui.close}
                   className="rounded-full border border-ink/15 bg-paper p-2.5 text-ink transition-colors hover:bg-pink hover:text-white"
                 >
                   <X size={18} aria-hidden="true" />
@@ -250,7 +258,7 @@ export default function ProjectsShowcase() {
               <div className="mt-6 space-y-5">
                 <div>
                   <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-purple">
-                    Présentation
+                    {ui.presentationLabel}
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-ink/85 sm:text-base">
                     {selectedProject.description}
@@ -259,7 +267,7 @@ export default function ProjectsShowcase() {
 
                 <div>
                   <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-pink">
-                    Ma contribution
+                    {ui.contributionLabel}
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-ink/85 sm:text-base">
                     {selectedProject.contribution}
@@ -269,7 +277,7 @@ export default function ProjectsShowcase() {
                 {selectedProject.highlights && (
                   <div>
                     <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-orange">
-                      Points clés vérifiés
+                      {ui.highlightsLabel}
                     </h4>
                     <ul className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       {selectedProject.highlights.map((point) => (
@@ -292,7 +300,7 @@ export default function ProjectsShowcase() {
                       rel="noreferrer noopener"
                       className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple to-pink px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-opacity hover:opacity-90"
                     >
-                      <span>Ouvrir sur GitHub</span>
+                      <span>{ui.openGithub}</span>
                       <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                   )}
