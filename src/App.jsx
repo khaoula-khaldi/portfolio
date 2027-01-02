@@ -13,6 +13,7 @@ const CustomCursor = lazy(() => import('./components/CustomCursor'))
 const BentoGrid = lazy(() => import('./components/BentoGrid'))
 const ProjectsShowcase = lazy(() => import('./components/ProjectsShowcase'))
 const AboutSkills = lazy(() => import('./components/AboutSkills'))
+const CvSection = lazy(() => import('./components/CvSection'))
 const Contact = lazy(() => import('./components/Contact'))
 const Footer = lazy(() => import('./components/Footer'))
 
@@ -84,6 +85,7 @@ export default function App() {
             <BentoGrid />
             <ProjectsShowcase />
             <AboutSkills />
+            <CvSection />
             <Contact />
           </Suspense>
         </main>

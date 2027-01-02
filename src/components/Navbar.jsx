@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { id: 'bento', label: 'Bento', href: '#bento' },
   { id: 'projets', label: 'Projets', href: '#projets' },
   { id: 'apropos', label: 'À propos', href: '#apropos' },
+  { id: 'cv', label: 'CV', href: '#cv' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ]
 
@@ -16,7 +17,7 @@ export default function Navbar() {
   const [activeId, setActiveId] = useState('accueil')
 
   useEffect(() => {
-    const sectionIds = ['accueil', 'bento', 'projets', 'apropos', 'contact']
+    const sectionIds = ['accueil', 'bento', 'projets', 'apropos', 'cv', 'contact']
     const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean)
     if (!elements.length) return undefined
 

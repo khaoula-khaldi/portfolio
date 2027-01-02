@@ -31,7 +31,7 @@ const EDGES = [
   [9, 5], [4, 11], [2, 10], [6, 7], [8, 1],
 ]
 
-const VERTEX_COLORS = ['#7C3AED', '#EC4899', '#FF6B35', '#0EA5E9', '#FACC15', '#8B5CF6']
+const VERTEX_COLORS = ['#7A4988', '#C95B82', '#D9A05B', '#4F7CAC', '#9D79BC', '#C8785D']
 
 function rotatePoint([x, y, z], ax, ay, az) {
   // Rotate around X

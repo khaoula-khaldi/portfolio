@@ -138,6 +138,14 @@ export default function Hero() {
 
             <MagneticButton
               as="a"
+              href="#cv"
+              className="inline-flex items-center gap-1.5 rounded-full border-2 border-purple/30 bg-purple-soft px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-purple transition-colors hover:border-purple hover:bg-purple hover:text-white"
+            >
+              <span>Voir &amp; Télécharger CV</span>
+            </MagneticButton>
+
+            <MagneticButton
+              as="a"
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer noopener"

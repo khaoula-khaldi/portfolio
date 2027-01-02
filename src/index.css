@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --color-cream: #FFF9F0;
-  --color-ink: #1E1633;
-  --color-purple: #7C3AED;
-  --color-pink: #EC4899;
-  --color-orange: #FF6B35;
-  --color-sky: #0EA5E9;
+  --color-cream: #FAF7F2;
+  --color-ink: #1F172E;
+  --color-purple: #7A4988;
+  --color-pink: #C95B82;
+  --color-orange: #C8785D;
+  --color-sky: #4F7CAC;
 }
 
 @layer base {
@@ -56,21 +56,44 @@ html.lenis body {
     transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-8px) rotate(3deg);
+    transform: translateY(-6px) rotate(2deg);
   }
 }
 
 .animate-slow-spin {
-  animation: slow-spin 22s linear infinite;
+  animation: slow-spin 26s linear infinite;
 }
 
 .animate-float-gentle {
-  animation: float-gentle 5s ease-in-out infinite;
+  animation: float-gentle 5.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-slow-spin,
   .animate-float-gentle {
     animation: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  #accueil,
+  #bento,
+  #projets,
+  #apropos,
+  #contact,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1F172E !important;
+  }
+
+  #cv {
+    padding: 0 !important;
+    margin: 0 !important;
   }
 }
