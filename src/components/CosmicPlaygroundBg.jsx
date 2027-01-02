@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const STAR_COLORS = ['#7A4988', '#C95B82', '#D9A05B', '#4F7CAC', '#9D79BC', '#C8785D']
+const STAR_COLORS = ['#4338CA', '#0F766E', '#2563EB', '#0284C7', '#6366F1', '#334155']
 
 function drawFourPointStar(ctx, x, y, radius, color, alpha, enableGlow) {
   ctx.save()

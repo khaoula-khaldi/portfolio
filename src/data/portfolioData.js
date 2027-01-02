@@ -130,8 +130,8 @@ export const PROJECTS = [
       'Exemples de code concrets orientés cas réels',
     ],
     previewType: 'image',
-    imageSrc: '/projects/codeblueprint-hero.jpg',
-    imageAlt: 'Visuel géométrique 3D du projet CodeBlueprint — Design Patterns avec Next.js',
+    imageSrc: '/projects/codeblueprint-preview.svg',
+    imageAlt: 'Illustration 3D isométrique de CodeBlueprint — architecture logicielle et Design Patterns avec Next.js et TypeScript',
     githubUrl: 'https://github.com/khaoula-khaldi/CodeBlueprint-',
   },
   {

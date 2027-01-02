@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --color-cream: #FAF7F2;
-  --color-ink: #1F172E;
-  --color-purple: #7A4988;
-  --color-pink: #C95B82;
-  --color-orange: #C8785D;
-  --color-sky: #4F7CAC;
+  --color-cream: #F8FAFC;
+  --color-ink: #0F172A;
+  --color-purple: #4338CA;
+  --color-pink: #0F766E;
+  --color-orange: #2563EB;
+  --color-sky: #0284C7;
 }
 
 @layer base {
@@ -89,7 +89,7 @@ html.lenis body {
 
   body {
     background: #FFFFFF !important;
-    color: #1F172E !important;
+    color: #0F172A !important;
   }
 
   #cv {
